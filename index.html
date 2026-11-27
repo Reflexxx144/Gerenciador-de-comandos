@@ -82,7 +82,7 @@
         /* Área Principal */
         .main-content {
             flex: 1;
-            width: 100%;
+            min-width: 0;
             height: 100vh;
             padding: 40px;
             overflow-y: auto;
@@ -172,6 +172,25 @@
             background-color: #238636;
             color: #ffffff;
             border-color: #2ea043;
+        }
+
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                height: auto;
+                overflow: auto;
+            }
+            .sidebar {
+                width: 100%;
+                min-width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #30363d;
+            }
+            .main-content {
+                height: auto;
+                padding: 24px;
+            }
         }
     </style>
 </head>
@@ -267,10 +286,10 @@ const dobrados = numeros.map(num => num * 2);</pre>
             <div class="card-desc">Configuração básica essencial de C++ usando a biblioteca padrão.</div>
             <div class="code-box">
                 <button class="btn-copy" onclick="copiarCodigo('cpp1', this)">Copiar</button>
-                <pre id="cpp1">#include &lt;iostream&gt;
+                <pre id="cpp1">#include <iostream>
 
 int main() {
-    std::cout &lt;&lt; "C++ Executado!" &lt;&lt; std::endl;
+    std::cout << "C++ Executado!" << std::endl;
     return 0;
 }</pre>
             </div>
